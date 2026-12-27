@@ -3,6 +3,9 @@
 PhishGuard is a beginner-friendly cybersecurity web application built with Python and Flask that inspects website links for common phishing patterns—without ever opening or visiting the submitted URL.
 
 *Live Demo:* [https://imabhinavkp.pythonanywhere.com](https://imabhinavkp.pythonanywhere.com)
+## Preview
+
+<img width="380" alt="phishguard_full_page" src="https://github.com/user-attachments/assets/6ddc15c6-377d-424e-8526-e7fa26c0b16c" />
 
 ## Features
 
