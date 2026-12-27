@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="{{ url_for('home') }}" class="nav-link active">Scanner</a>
+            <a href="{{ url_for('how_it_works') }}" class="nav-link">How It Works</a>
+        </nav>
+
+        <h1>PhishGuard</h1>
+        <p>Paste a website link below to check it for common suspicious patterns.</p>
+
+        <form method="POST">
+            <input type="text" name="url" placeholder="Enter a URL (e.g. https://example.com)" required>
+            <button type="submit" class="scan-btn">Scan URL</button>
+        </form>
+
+        <div class="samples">
+            <p class="samples-label">Or test a sample link in one click:</p>
+            <form method="POST" class="sample-buttons">
+                <button type="submit" name="url" value="https://google.com" class="sample-btn">Safe Link</button>
+                <button type="submit" name="url" value="https://bit.ly/free-prize" class="sample-btn">Suspicious Link</button>
+                <button type="submit" name="url" value="https://paypal-verify-account.xyz" class="sample-btn">Phishing Link</button>
+            </form>
+        </div>
+
+        {% if error %}
+            <div class="error-box">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result-box {% if result.risk == 'High Risk' %}high{% elif result.risk == 'Medium Risk' %}medium{% else %}low{% endif %}">
+                <h2>{{ result.risk }}</h2>
+
+                <div class="meter-track">
+                    <div class="meter-fill" style="width: {{ result.meter_percent }}%;"></div>
+                </div>
+
+                <p class="scanned-url"><strong>Scanned URL:</strong> {{ result.url }}</p>
+                <p><strong>Risk Score:</strong> {{ result.score }}</p>
+
+                <div class="breakdown-grid">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Protocol</span>
+                        <span class="breakdown-value">{{ result.breakdown.protocol }}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Domain</span>
+                        <span class="breakdown-value">{{ result.breakdown.domain }}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Path</span>
+                        <span class="breakdown-value">{{ result.breakdown.path }}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Length</span>
+                        <span class="breakdown-value">{{ result.breakdown.length }} chars</span>
+                    </div>
+                </div>
+
+                {% if result.reasons %}
+                    <ul class="reasons">
+                        {% for reason in result.reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No common suspicious patterns were detected.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if history %}
+            <div class="history-box">
+                <div class="history-header">
+                    <h3>Recent Scans</h3>
+                    <form method="POST">
+                        <button type="submit" name="action" value="clear" class="clear-btn">Clear</button>
+                    </form>
+                </div>
+                <ul class="history-list">
+                    {% for item in history %}
+                        <li class="history-item">
+                            <span class="history-url">{{ item.url }}</span>
+                            <span class="badge {% if item.risk == 'High Risk' %}badge-high{% elif item.risk == 'Medium Risk' %}badge-medium{% else %}badge-low{% endif %}">
+                                {{ item.risk }}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <p class="note">Note: This is a basic educational tool and cannot guarantee whether a website is completely safe.</p>
+    </div>
+</body>
+</html>

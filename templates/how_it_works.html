@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How PhishGuard Works</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav-bar">
+            <a href="{{ url_for('home') }}" class="nav-link">Scanner</a>
+            <a href="{{ url_for('how_it_works') }}" class="nav-link active">How It Works</a>
+        </nav>
+
+        <h1>How PhishGuard Works</h1>
+        <p>PhishGuard inspects a link's structure without ever opening the website. Each suspicious pattern adds points to a total risk score.</p>
+
+        <div class="score-guide">
+            <span class="badge badge-low">0–1 pts: Low Risk</span>
+            <span class="badge badge-medium">2–3 pts: Medium Risk</span>
+            <span class="badge badge-high">4+ pts: High Risk</span>
+        </div>
+
+        <div class="rules-list">
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>1. Missing HTTPS</strong>
+                    <span class="points">+2 pts</span>
+                </div>
+                <p>Flags links that don't start with <code>https://</code>, meaning data sent to the site isn't encrypted.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>2. Unusually Long URL</strong>
+                    <span class="points">+1 pt</span>
+                </div>
+                <p>Flags links over 75 characters long, a common trick to hide the real domain name.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>3. '@' Symbol in URL</strong>
+                    <span class="points">+3 pts</span>
+                </div>
+                <p>Browsers ignore everything before an <code>@</code> symbol, letting scammers disguise the true destination.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>4. Raw IP Address</strong>
+                    <span class="points">+3 pts</span>
+                </div>
+                <p>Flags websites using raw numbers (like <code>192.168.1.5</code>) instead of a registered domain name.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>5. Excessive Hyphens</strong>
+                    <span class="points">+1 pt</span>
+                </div>
+                <p>Flags domains with 3 or more dashes, often used in fake lookalike domains.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>6. Suspicious Keywords</strong>
+                    <span class="points">+1 pt</span>
+                </div>
+                <p>Checks for urgent bait words like <code>login</code>, <code>verify</code>, <code>update</code>, <code>bank</code>, or <code>password</code>.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>7. Too Many Subdomains</strong>
+                    <span class="points">+2 pts</span>
+                </div>
+                <p>Flags domains with 3 or more dots (e.g., <code>login.verify.bank.fake.com</code>) used to mimic real sites.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>8. URL Shorteners</strong>
+                    <span class="points">+2 pts</span>
+                </div>
+                <p>Flags shortened links like <code>bit.ly</code> or <code>tinyurl.com</code> that mask where the link actually goes.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>9. High-Risk Domain Endings</strong>
+                    <span class="points">+2 pts</span>
+                </div>
+                <p>Flags domain endings frequently abused in phishing campaigns, such as <code>.xyz</code>, <code>.top</code>, <code>.tk</code>, and <code>.click</code>.</p>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-top">
+                    <strong>10. Brand Impersonation</strong>
+                    <span class="points">+3 pts</span>
+                </div>
+                <p>Flags links that mention major brands (like Google, PayPal, Amazon, or Instagram) on an unofficial domain.</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-btn">Back to URL Scanner</a>
+
+        <p class="note">Note: Rule-based checks catch common patterns but cannot replace full browser security or antivirus tools.</p>
+    </div>
+</body>
+</html>
