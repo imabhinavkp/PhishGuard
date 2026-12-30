@@ -41,7 +41,7 @@ PhishGuard is a beginner-friendly cybersecurity web application built with Pytho
 
 ## Project Structure
 
-text
+```text
 PhishGuard/
 ├── flask_app.py          # Flask routes and session history logic
 ├── detector.py           # URL validation and 10-rule phishing detection engine
@@ -52,21 +52,26 @@ PhishGuard/
 │   └── how_it_works.html # Detection rules documentation page
 └── static/
     └── style.css         # Dark-themed responsive styling
+```
 
 
 ## Run Locally
 
-bash
+```bash
 pip install -r requirements.txt
 flask --app flask_app run
+```
 
 
 ## Run Tests
 
-bash
+```bash
 python3 test_detector.py
+```
 
 
 ## Disclaimer
 
 PhishGuard is an educational rule-based project designed to highlight common suspicious URL patterns. It should not replace full browser security tools or antivirus software.
+
+Built by **Abhinav K P** | Licensed under the [MIT License](LICENSE).
